@@ -1,11 +1,17 @@
+import os
 from pathlib import Path
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+
+# Cofiguracion de rutas estaticas
 BASE_DIR = Path(__file__).resolve().parent.parent
+# Rutas estaticas
+STATIC_URL = '/static/'
+# Directirios estaticos
+STATIC_DIR = [
+    os.path.join(BASE_DIR, 'static')
+]
 
-
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-6q25d&f=tjp^+kyb)_v0wj5gz-_kvv18)*6obhqm8nal3yl_8^'
@@ -43,7 +49,7 @@ ROOT_URLCONF = 'registropersonal.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [ BASE_DIR / 'templates' ],  # carpeta global donde está base.html
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [

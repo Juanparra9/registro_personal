@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Inicio - Sistema de Registro{% endblock title %}
+{% block content %}
+<div class="container">
+  <div class="text-center py-5">
+    <h1>¡Bienvenido al Sistema de Registro de Personal!</h1>
+    <p class="lead">{{ descripcion }}</p>
+    <p>Gestiona de manera eficiente el registro y control del personal de tu organización.</p>
+    <a href="{% url 'personas:lista' %}" class="btn btn-primary btn-lg mt-3">
+      Ver Personal Registrado
+    </a>
+    <a href="{% url 'personas:nuevo' %}" class="btn btn-success btn-lg mt-3">
+      Registrar Nueva Persona
+    </a>
+  </div>
+  
+  <!-- Sección de características (opcional) -->
+  <div class="row mt-5 text-center">
+    <div class="col-md-4">
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h3>📋</h3>
+          <h5 class="card-title">Gestión Completa</h5>
+          <p class="card-text">Administra toda la información del personal en un solo lugar.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h3>🔍</h3>
+          <h5 class="card-title">Búsqueda Rápida</h5>
+          <p class="card-text">Encuentra registros de forma rápida y sencilla.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h3>✏️</h3>
+          <h5 class="card-title">Edición Fácil</h5>
+          <p class="card-text">Actualiza información del personal cuando sea necesario.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
